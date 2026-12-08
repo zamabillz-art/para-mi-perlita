@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💖 Para Perla Marlene 💖</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+overflow:hidden;
+background:linear-gradient(
+135deg,
+#ff6b8a,
+#ff9cb5,
+#ffdbe6
+);
+position:relative;
+}
+
+.escena{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:1;
+}
+
+.contenedor{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:10;
+}
+
+.carta{
+
+width:min(760px,95vw);
+
+background:rgba(255,255,255,.93);
+
+backdrop-filter:blur(20px);
+
+border-radius:30px;
+
+padding:35px;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.25);
+
+text-align:center;
+
+animation:aparecer 1s ease;
+}
+
+@keyframes aparecer{
+
+from{
+opacity:0;
+transform:scale(.8);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+h1{
+color:#e91e63;
+margin-bottom:10px;
+font-size:2rem;
+}
+
+.dedicatoria{
+color:#c2185b;
+font-style:italic;
+margin-bottom:20px;
+font-size:1.05rem;
+}
+
+.subtitulo{
+color:#666;
+margin-bottom:20px;
+}
+
+#contador{
+font-weight:bold;
+color:#e91e63;
+margin-bottom:15px;
+}
+
+#mensaje{
+
+min-height:220px;
+max-height:420px;
+
+overflow-y:auto;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:15px;
+
+line-height:1.9;
+
+font-size:1.15rem;
+
+color:#444;
+
+transition:.5s;
+
+scroll-behavior:smooth;
+}
+
+/* Scroll elegante */
+
+#mensaje::-webkit-scrollbar{
+width:8px;
+}
+
+#mensaje::-webkit-scrollbar-track{
+background:#ffdbe6;
+border-radius:10px;
+}
+
+#mensaje::-webkit-scrollbar-thumb{
+background:#e91e63;
+border-radius:10px;
+}
+
+#mensaje::-webkit-scrollbar-thumb:hover{
+background:#c2185b;
+}
+
+button{
+
+border:none;
+
+padding:15px 35px;
+
+background:#e91e63;
+
+color:white;
+
+cursor:pointer;
+
+border-radius:40px;
+
+font-size:1rem;
+
+transition:.3s;
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+background:#c2185b;
+}
+
+.firma{
+
+margin-top:25px;
+
+font-weight:bold;
+
+color:#e91e63;
+}
+
+/* CORAZONES */
+
+.corazon{
+
+position:absolute;
+
+pointer-events:none;
+
+animation:subir linear forwards;
+}
+
+@keyframes subir{
+
+from{
+transform:translateY(110vh);
+opacity:1;
+}
+
+to{
+transform:translateY(-150px);
+opacity:0;
+}
+}
+
+/* MARIPOSAS */
+
+.mariposa{
+
+position:absolute;
+
+pointer-events:none;
+
+z-index:2;
+
+animation:volar linear forwards;
+}
+
+@keyframes volar{
+
+0%{
+transform:
+translateX(140vw)
+translateY(0);
+}
+
+25%{
+transform:
+translateX(90vw)
+translateY(-30px);
+}
+
+50%{
+transform:
+translateX(40vw)
+translateY(30px);
+}
+
+75%{
+transform:
+translateX(-30vw)
+translateY(-20px);
+}
+
+100%{
+transform:
+translateX(-220vw)
+translateY(10px);
+}
+}
+
+/* ESTRELLAS */
+
+.estrella{
+position:absolute;
+pointer-events:none;
+animation:brillar 3s infinite;
+}
+
+@keyframes brillar{
+
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="escena"></div>
+
+<div class="contenedor">
+
+<div class="carta">
+
+<h1>🌹 Para Perla Marlene Velasco Juárez 🌹</h1>
+
+<div class="dedicatoria">
+Con todo mi amor,
+de Víctor Giovany Torres Sánchez ❤️
+</div>
+
+<div class="subtitulo">
+Una pequeña carta escrita desde mi corazón.
+</div>
+
+<div id="contador">
+Mensaje 0 de 12
+</div>
+
+<div id="mensaje">
+💌 Mi amor, presiona el botón y descubre cada una de estas palabras que preparé para ti.
+</div>
+
+<button onclick="siguienteMensaje()">
+Abrir Carta ❤️
+</button>
+
+<div class="firma">
+Siempre tuyo ❤️
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const mensajes=[
+
+"❤️ Mi hermosa Perla Marlene, desde que llegaste a mi vida entendí que el amor puede sentirse como paz, alegría y hogar al mismo tiempo. Gracias por existir y llenar mis días de felicidad.",
+
+"🌹 Si me preguntaran cuál ha sido una de las mayores bendiciones de mi vida, respondería sin dudarlo: haberte conocido y tener el privilegio de amarte.",
+
+"💕 Amo tu sonrisa porque ilumina mi mundo. Amo tu voz porque me transmite tranquilidad. Amo tu forma de ser porque me enamora cada día más.",
+
+"✨ Cuando pienso en los momentos más felices de mi vida, la mayoría tienen algo en común: estabas tú acompañándome.",
+
+"📖 'Sobre todas estas cosas vestíos de amor, que es el vínculo perfecto.' Colosenses 3:14.",
+
+"🦋 Si la vida fuera un jardín, tú serías la flor más hermosa y yo el afortunado que puede admirarla todos los días.",
+
+"❤️ No hay distancia, dificultad ni problema que me haga dejar de elegirte. Te elegiría una y mil veces más.",
+
+"📖 'El amor es paciente, es bondadoso. El amor nunca deja de ser.' 1 Corintios 13:4-8.",
+
+"🌷 Gracias por hacerme sentir amado, por apoyarme cuando lo necesito y por compartir tus sueños conmigo.",
+
+"✨ A veces pienso en el futuro y sin darme cuenta apareces en todos mis planes, porque me encantaría seguir construyendo recuerdos hermosos junto a ti.",
+
+"📖 'Dos son mejor que uno, porque tienen mejor recompensa por su trabajo.' Eclesiastés 4:9.",
+
+"💖 Perla Marlene Velasco Juárez, te amo profundamente. Eres una bendición en mi vida, una respuesta a muchas oraciones y la mujer con la que deseo seguir compartiendo mi historia. ❤️"
+
+];
+let indice = 0;
+
+function siguienteMensaje(){
+
+    const mensaje =
+    document.getElementById("mensaje");
+
+    const contador =
+    document.getElementById("contador");
+
+    if(indice < mensajes.length){
+
+        mensaje.style.opacity = "0";
+
+        setTimeout(()=>{
+
+            mensaje.innerHTML =
+            mensajes[indice];
+
+            mensaje.style.opacity = "1";
+
+            contador.innerHTML =
+            `Mensaje ${indice + 1} de ${mensajes.length}`;
+
+            mensaje.scrollTop = 0;
+
+            indice++;
+
+            if(indice === mensajes.length){
+
+                document.querySelector("button")
+                .innerHTML =
+                "💖 Carta Final 💖";
+            }
+
+        },400);
+
+    }else{
+
+        mensaje.style.maxHeight = "420px";
+
+        mensaje.innerHTML = `
+
+        <div style="
+        text-align:left;
+        line-height:2;
+        padding:10px;">
+
+        <h2 style="
+        text-align:center;
+        color:#e91e63;
+        margin-bottom:20px;">
+        💖 Para Siempre 💖
+        </h2>
+
+        <p>
+        📖 <b>1 Juan 4:19</b>
+        <br>
+        "Nosotros amamos porque Él nos amó primero."
+        </p>
+
+        <br>
+
+        <p>
+        Mi querida Perla:
+        </p>
+
+        <p>
+        Tal vez ninguna carta pueda expresar
+        completamente todo lo que siento por ti,
+        pero quiero que estas palabras te recuerden
+        lo importante que eres para mí.
+        </p>
+
+        <p>
+        Gracias por cada sonrisa,
+        por cada conversación,
+        por cada momento compartido,
+        por tus abrazos,
+        por tu apoyo,
+        por tu cariño y por la felicidad
+        que has traído a mi vida.
+        </p>
+
+        <p>
+        Desde que llegaste,
+        muchas cosas cambiaron para bien.
+        Mis días tienen más alegría,
+        mis sueños tienen más esperanza
+        y mi corazón encontró una razón más
+        para agradecerle a Dios.
+        </p>
+
+        <p>
+        Le pido a nuestro Señor que bendiga
+        siempre nuestra relación,
+        que nos ayude a crecer juntos,
+        que fortalezca nuestro amor,
+        nuestra confianza,
+        nuestra comunicación
+        y cada proyecto que compartamos.
+        </p>
+
+        <p>
+        Quiero seguir tomándote de la mano,
+        seguir riendo contigo,
+        seguir creando recuerdos hermosos
+        y seguir descubriendo nuevas razones
+        para enamorarme de ti cada día.
+        </p>
+
+        <p>
+        Cuando pienso en el futuro,
+        me gusta imaginar una historia
+        donde seguimos caminando juntos,
+        apoyándonos,
+        cuidándonos y celebrando cada bendición
+        que Dios tenga preparada para nosotros.
+        </p>
+
+        <p>
+        Gracias por existir.
+        Gracias por ser tú.
+        Gracias por permitirme formar parte
+        de tu vida.
+        </p>
+
+        <p>
+        Nunca olvides algo:
+        eres una mujer maravillosa,
+        valiosa,
+        hermosa por dentro y por fuera,
+        y profundamente amada.
+        </p>
+
+        <br>
+
+        <p style="
+        text-align:center;
+        font-size:1.15rem;
+        color:#e91e63;
+        font-weight:bold;">
+
+        Te amo muchísimo ❤️
+        <br><br>
+
+        🌹 Víctor Giovany Torres Sánchez 🌹
+
+        </p>
+
+        </div>
+        `;
+
+        mensaje.scrollTop = 0;
+
+        document.querySelector("button")
+        .style.display = "none";
+    }
+}
+
+/* CORAZONES */
+
+function crearCorazon(){
+
+    const corazon =
+    document.createElement("div");
+
+    corazon.className = "corazon";
+
+    corazon.innerHTML = "❤️";
+
+    corazon.style.left =
+    Math.random() * 100 + "vw";
+
+    corazon.style.fontSize =
+    (15 + Math.random() * 25) + "px";
+
+    const duracion =
+    5 + Math.random() * 5;
+
+    corazon.style.animationDuration =
+    duracion + "s";
+
+    document
+    .querySelector(".escena")
+    .appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    }, duracion * 1000);
+}
+
+setInterval(crearCorazon,500);
+
+/* MARIPOSAS */
+
+function crearMariposa(){
+
+    const mariposa =
+    document.createElement("div");
+
+    mariposa.className =
+    "mariposa";
+
+    const tipos = [
+        "🦋",
+        "💜🦋",
+        "🩷🦋",
+        "🩵🦋",
+        "💙🦋",
+        "✨🦋"
+    ];
+
+    mariposa.innerHTML =
+    tipos[
+        Math.floor(
+            Math.random() *
+            tipos.length
+        )
+    ];
+
+    mariposa.style.top =
+    (10 + Math.random()*70) +
+    "vh";
+
+    mariposa.style.fontSize =
+    (45 + Math.random()*25) +
+    "px";
+
+    const duracion =
+    14 + Math.random()*8;
+
+    mariposa.style.animationDuration =
+    duracion + "s";
+
+    document
+    .querySelector(".escena")
+    .appendChild(mariposa);
+
+    setTimeout(()=>{
+        mariposa.remove();
+    }, duracion * 1000);
+}
+
+setInterval(crearMariposa,1800);
+
+/* ESTRELLAS */
+
+function crearEstrella(){
+
+    const estrella =
+    document.createElement("div");
+
+    estrella.className =
+    "estrella";
+
+    estrella.innerHTML = "✨";
+
+    estrella.style.left =
+    Math.random()*100 + "vw";
+
+    estrella.style.top =
+    Math.random()*100 + "vh";
+
+    estrella.style.fontSize =
+    (10 + Math.random()*15)
+    + "px";
+
+    document
+    .querySelector(".escena")
+    .appendChild(estrella);
+
+    setTimeout(()=>{
+        estrella.remove();
+    },3000);
+}
+
+setInterval(crearEstrella,600);
+
+/* MENSAJE INICIAL */
+
+window.onload = () => {
+
+    const mensaje =
+    document.getElementById("mensaje");
+
+    mensaje.innerHTML =
+    "💌 Mi amor, preparé esta carta para ti. Cada mensaje contiene una pequeña parte de todo lo que siento por ti. Presiona el botón y descúbrelos uno a uno. ❤️";
+};
+
+</script>
+
+</body>
+</html>
